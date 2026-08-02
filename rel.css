@@ -1,0 +1,84 @@
+body{
+  justify-items: center;
+}
+.body{
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;     
+}
+
+.circle-box {
+  width: 190px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.carousel {
+  display: flex;
+  width: max-content; /* adapts to content */
+
+  animation: infiniteScroll 6s linear infinite;
+}
+
+.carousel img {
+  width: 200px;   /* same as container */
+  height: 200px;
+  object-fit: cover;
+}
+
+/* KEY MAGIC */
+@keyframes infiniteScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-85%);
+  }
+}
+
+.image-switcher {
+  width: 200px;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%; /* optional circle */
+}
+
+.image-switcher img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+
+  animation: imgCycle 3s linear infinite;
+}
+
+/* stagger timing */
+.image-switcher img:nth-child(1) { animation-delay: 0s; }
+.image-switcher img:nth-child(2) { animation-delay: 0.5s; }
+.image-switcher img:nth-child(3) { animation-delay: 1s; }
+.image-switcher img:nth-child(4) { animation-delay: 1.5s; }
+.image-switcher img:nth-child(5) { animation-delay: 2s; }
+.image-switcher img:nth-child(6) { animation-delay: 2.5s; }
+
+@keyframes imgCycle {
+  0%   { opacity: 0; }
+  8%   { opacity: 1; }
+  16%  { opacity: 1; }
+  20%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.head {
+  display: block;
+  margin: 0 auto;
+  margin-bottom: -70px; /* 👈 pulls body closer */
+}
+
+.torso {
+  display: block;
+  margin: 0 auto;
+}
